@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shohjahon Ganiyev — Ultra PRO 3D Web</title>
+  <style>
+    :root{--bg:#02030a;--card:rgba(255,255,255,0.04);--muted:#9fb3d1;--accent:#00e5ff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;background:linear-gradient(180deg,#02030a 0%, #071026 100%);color:#e7eef7;overflow-x:hidden}
+    header{position:fixed;top:0;left:0;width:100%;backdrop-filter:blur(14px);background:linear-gradient(90deg,rgba(2,6,23,0.55),rgba(2,6,23,0.25));padding:14px 36px;z-index:50;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .brand{font-weight:800;color:var(--accent);letter-spacing:0.6px}
+    nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-weight:600;transition:all .25s}
+    nav a:hover{color:var(--accent);transform:translateY(-2px)}
+    .section{padding:140px 36px 60px;min-height:100vh}
+    .hero{display:flex;gap:32px;align-items:center}
+    .left{flex:1}
+    .right{flex:1}
+    .card{background:var(--card);padding:22px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:20px}
+    canvas{width:100%!important;height:420px!important;border-radius:12px;border:1px solid rgba(255,255,255,0.04);display:block}
+    .long-text{line-height:1.7;color:#b9c9de;font-size:17px}
+    .palette{display:flex;gap:8px;margin-top:12px}
+    .sw{width:36px;height:36px;border-radius:8px}
+    footer{padding:40px;text-align:center;color:#7f93ae}
+    .controls{margin-top:12px;display:flex;gap:8px}
+    input, textarea, button{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    button{background:var(--accent);color:#021022;border:0;font-weight:700;cursor:pointer}
+    @media(max-width:900px){.hero{flex-direction:column}.right{order:-1}}
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    /* Qo'shimcha PRO animatsiya fon */
+    .bg-anim{
+      position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;
+      background:radial-gradient(circle at 20% 20%, #001a33, #000);
+      overflow:hidden;
+    }
+    .bg-anim span{
+      position:absolute;width:20px;height:20px;border-radius:50%;
+      background:#00e5ff;opacity:0.18;
+      animation:float 12s infinite ease-in-out;
+    }
+    @keyframes float{
+      0%{transform:translateY(0) scale(1)}
+      50%{transform:translateY(-1200px) scale(1.6)}
+      100%{transform:translateY(0) scale(1)}
+    }
+  </style>
+</head>
+<body>
+<div class="bg-anim">
+  <span style="left:10%; animation-delay:0s"></span>
+  <span style="left:40%; animation-delay:2s"></span>
+  <span style="left:70%; animation-delay:4s"></span>
+  <span style="left:20%; animation-delay:1s"></span>
+  <span style="left:80%; animation-delay:3s"></span>
+</div>
+  <header>
+    <div class="brand">Shohjahon Ganiyev — Ultra 3D</div>
+    <nav>
+      <a href="#home">Bosh</a>
+      <a href="#about">Men</a>
+      <a href="#hobby">Hobbilar</a>
+      <a href="#models">3D Modellar</a>
+      <a href="#gallery">Galeriya</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+  </header>
+
+  <section id="home" class="section">
+    <div class="hero">
+      <div class="left card">
+        <h1 style="margin:0 0 8px 0; font-size:32px">Salom — men Shohjahonman 👋</h1>
+        <p style="margin:0;color:var(--muted)">14 yosh — 16 noyabrda tug‘ilgan | 11-maktab o‘quvchisi</p>
+        <div class="long-text" style="margin-top:14px">
+          Bu sayt mening ijodim, bilimlarim va qiziqishlarimni namoyish etish uchun mo‘ljallangan. Sayt endi ancha <strong>uzunroq</strong>, <strong>ko‘proq sahifali</strong> va <strong>zorrroq</strong> — ya’ni maximal darajada vizual ta’sir ko‘rsatadi: jonli 3D modellarga, interaktiv fonga, galereyaga va blog bo‘limiga ega.
+          <br><br>
+          Men bu saytga <em>3D dizayn elementlari</em>, yorqin neon ranglar, uzun ma’lumotli maqolalar va o‘z ijodimni ko‘rsatadigan bo‘limlar qo‘shdim. Har bir bo‘lim — o‘qish uchun qulay, dizayn jihatdan jozibali va interaktiv.
+        </div>
+        <div class="controls">
+          <button id="themeBtn">Rang palitrasini o'zgartirish</button>
+          <button id="addNote">Yangi sahifa qo'shish</button>
+        </div>
+      </div>
+
+      <div class="right card">
+        <h3 style="margin-top:0">Ranglar</h3>
+        <div class="palette">
+          <div class="sw" style="background:linear-gradient(180deg,#00e5ff,#7c3aed)"></div>
+          <div class="sw" style="background:linear-gradient(180deg,#ff7ab6,#ffd166)"></div>
+          <div class="sw" style="background:linear-gradient(180deg,#55efc4,#00b894)"></div>
+          <div class="sw" style="background:linear-gradient(180deg,#9b59b6,#e74c3c)"></div>
+        </div>
+        <h3 style="margin-top:18px">Tez ma'lumot</h3>
+        <p class="long-text">Ism: Shohjahon Ganiyev. Yosh: 14. Maktab: 11. Hobbi: dasturlash, shaxmat, dizayn va 3D grafikalar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2>Men haqimda — kengaytirilgan</h2>
+    <div class="card long-text" style="margin-top:12px">
+      Men iltimos qilganimcha, texnologiyalarga, dizayn va 3D-ga juda qiziquvchanman. Bu sahifada o‘zimning sayohatimni, o‘rgangan tillarim, loyihalarim va kelajak rejalarim haqida batafsil yozdim. Quyida esa bu haqida uzunroq matnlar mavjud — har bir paragraf aniq va chuqur ma’lumot beradi.
+      <br><br>
+      <strong>Kelajak rejalari:</strong> 1) Ilg‘or web loyihalar yaratish; 2) 3D o‘yin yoki kichik interaktiv loyihalar; 3) dizayn portfeli to‘plash; 4) yangi texnologiyalarni o‘rganish va jamoa bilan ishlash.
+      <br><br>
+      Ushbu paragraflar orqali o‘quvchi mening fikrlarim, tajribam va maqsadlarimni batafsil tushunishi mumkin. Sayt doim yangilanadi va yangi bo‘limlar qo‘shiladi.
+    </div>
+  </section>
+
+  <section id="hobby" class="section">
+    <h2>Hobbilarim va loyihalar</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Dasturlash</h3>
+        <p class="long-text">Men front-end, oddiy o'yinlar, botlar va WebGL bilan ishlayman. Loyihalarimni GitHubda saqlayman va har doim yangi texnologiyalarni o‘rganaman.</p>
+      </div>
+      <div class="card">
+        <h3>Shaxmat</h3>
+        <p class="long-text">Shaxmat meni rejalashtirishga, tez fikrlashga va qat'iy strategiyalar ishlab chiqishga o'rgatadi. Turnirlarda ishtirok etishni yoqtiraman.</p>
+      </div>
+      <div class="card">
+        <h3>Dizayn & 3D</h3>
+        <p class="long-text">UI/UX, 3D modellashtirish, va vizual effektlar — bular mening ijodimning asosiy qismi. Katta 3D sahifalar yaratilgan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="models" class="section">
+    <h2>3D Modellar — Endi yanada ko‘proq va interaktiv</h2>
+    <p style="color:var(--muted)">Bu bo‘limda 5 ta jonli 3D model mavjud: kub, sfera, torus, torusknot va dodecahedron. Ular o‘zaro rang, material va animatsiya bilan boyitilgan.</p>
+    <div class="grid">
+      <div class="card"><h3>Kub (Cube)</h3><canvas id="m-cube"></canvas></div>
+      <div class="card"><h3>Sfera (Sphere)</h3><canvas id="m-sphere"></canvas></div>
+      <div class="card"><h3>Torus (Ring)</h3><canvas id="m-torus"></canvas></div>
+      <div class="card"><h3>TorusKnot (Complex)</h3><canvas id="m-knot"></canvas></div>
+      <div class="card"><h3>Dodecahedron</h3><canvas id="m-dode"></canvas></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section">
+    <h2>Galereya — ishlanmalar</h2>
+    <div class="grid">
+      <div class="card long-text">Bu yerga dizaynlar, skrinshotlar va 3D renders joylashtiriladi. Har bir karta loyihaga qisqacha tavsif beradi va kattaroq ko‘rinish uchun bosish imkoniyati bor.</div>
+      <div class="card long-text">Portfel: loyihalar, kod namunalar, va ishlash jarayoni haqida batafsil ma’lumotlar.</div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Aloqa va fikr-mulohazalar</h2>
+    <div class="card" style="padding:18px">
+      <form id="contactForm">
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <input type="text" id="name" placeholder="Ismingiz" required style="flex:1" />
+          <input type="text" id="subject" placeholder="Mavzu" style="flex:1" />
+        </div>
+        <textarea id="message" rows="5" placeholder="Xabar" required style="width:100%;margin-bottom:8px"></textarea>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button type="submit">Yuborish</button>
+        </div>
+      </form>
+      <p id="cfStatus" style="color:var(--muted);margin-top:8px">Form orqali xabar yuborilmaydi — bu demo.</p>
+    </div>
+  </section>
+
+  <footer style="margin-top:40px">© 2025 Shohjahon Ganiyev — Max Ultra 3D. Sayt doimiy yangilanadi.</footer>
+
+<script>
+// Tiny helper: adjust canvas size on resize
+function fitCanvas(canvas){
+  const ratio = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  canvas.width = Math.floor(w * ratio);
+  canvas.height = Math.floor(h * ratio);
+}
+
+function createModel(canvasId, geomFunc, color){
+  const canvas = document.getElementById(canvasId);
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth/canvas.clientHeight, 0.1, 1000);
+  const light1 = new THREE.PointLight(0xffffff, 1.0);
+  light1.position.set(5,5,5);
+  scene.add(light1);
+  const light2 = new THREE.AmbientLight(0x404040, 0.8);
+  scene.add(light2);
+
+  const geometry = geomFunc();
+  const material = new THREE.MeshStandardMaterial({color:color, metalness:0.4, roughness:0.25, emissive:0x001122});
+  const mesh = new THREE.Mesh(geometry, material);
+  scene.add(mesh);
+  camera.position.z = 3.5;
+
+  function onResize(){ fitCanvas(canvas); renderer.setPixelRatio(window.devicePixelRatio || 1); renderer.setSize(canvas.clientWidth, canvas.clientHeight, false); camera.aspect = canvas.clientWidth / canvas.clientHeight; camera.updateProjectionMatrix(); }
+  window.addEventListener('resize', onResize);
+  onResize();
+
+  let mx=0,my=0;
+  canvas.addEventListener('mousemove', (e)=>{
+    const rect = canvas.getBoundingClientRect();
+    mx = (e.clientX - rect.left)/rect.width - 0.5;
+    my = (e.clientY - rect.top)/rect.height - 0.5;
+  });
+
+  function animate(){
+    requestAnimationFrame(animate);
+    mesh.rotation.x += 0.005 + my*0.02;
+    mesh.rotation.y += 0.01 + mx*0.02;
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+// create 5 models
+createModel('m-cube', ()=>new THREE.BoxGeometry(1.2,1.2,1.2), 0x00e5ff);
+createModel('m-sphere', ()=>new THREE.SphereGeometry(0.9,48,48), 0xff7ab6);
+createModel('m-torus', ()=>new THREE.TorusGeometry(0.9,0.28,32,120), 0x55efc4);
+createModel('m-knot', ()=>new THREE.TorusKnotGeometry(0.7,0.18,160,16), 0xffd166);
+createModel('m-dode', ()=>new THREE.DodecahedronGeometry(1), 0x9b59b6);
+
+// theme button (simple color rotate)
+const themeBtn = document.getElementById('themeBtn');
+let themeIndex=0;
+const themes=[['#00e5ff','#7c3aed'],['#ff7ab6','#ffd166'],['#55efc4','#00b894']];
+themeBtn.addEventListener('click', ()=>{
+  themeIndex = (themeIndex+1) % themes.length;
+  document.body.style.background = `linear-gradient(180deg, ${themes[themeIndex][0]}10, #071026)`; // subtle
+});
+
+// contact form dummy
+const form = document.getElementById('contactForm');
+form.addEventListener('submit', (e)=>{e.preventDefault(); document.getElementById('cfStatus').textContent = 'Rahmat! Xabaringiz demo tarzda qabul qilindi.'});
+
+</script>
+<script>
+// Galaxy starfield background
+const starCanvas=document.createElement('canvas');
+starCanvas.style.position='fixed';
+starCanvas.style.top=0;starCanvas.style.left=0;
+starCanvas.style.width='100%';starCanvas.style.height='100%';
+starCanvas.style.zIndex='-2';
+starCanvas.id='galaxy';
+document.body.appendChild(starCanvas);
+const ctx=starCanvas.getContext('2d');
+function resize(){starCanvas.width=innerWidth;starCanvas.height=innerHeight;}resize();window.onresize=resize;
+let stars=[];for(let i=0;i<400;i++){stars.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,z:Math.random()*4+1});}
+function drawStars(){ctx.clearRect(0,0,starCanvas.width,starCanvas.height);for(let s of stars){ctx.fillStyle='rgba(0,200,255,'+(0.15+Math.random()*0.3)+')';ctx.beginPath();ctx.arc(s.x,s.y,s.z,0,Math.PI*2);ctx.fill();s.y+=s.z*0.15;if(s.y>innerHeight){s.y=0;s.x=Math.random()*innerWidth;}}
+requestAnimationFrame(drawStars);}drawStars();
+</script>
+</body>
+</html>
